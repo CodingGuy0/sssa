@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ბიბლიოთეკა — წიგნების კატალოგი და გატანების მართვა</title>
+    <meta name="description" content="თანამედროვე ბიბლიოთეკის მართვის სისტემა წიგნების და ჟურნალების კატალოგიზაციისთვის, მომხმარებლების რეგისტრაციისა და გატანების მართვისთვის." />
+    <meta name="keywords" content="ბიბლიოთეკა, წიგნების კატალოგი, ჟურნალები, გატანა, დაბრუნება, ბიბლიოთეკის მართვა" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="theme-color" content="#17352c" />
+    <meta name="author" content="ბიბლიოთეკის მართვის სისტემა" />
+    <link rel="canonical" href="/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ka_GE" />
+    <meta property="og:site_name" content="ბიბლიოთეკა" />
+    <meta property="og:title" content="ბიბლიოთეკა — კატალოგი და გატანების მართვა" />
+    <meta property="og:description" content="წიგნების და ჟურნალების კატალოგი, მომხმარებლების მართვა და გატანა-დაბრუნების სისტემა." />
+    <meta property="og:url" content="/" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ბიბლიოთეკა — კატალოგი და გატანების მართვა" />
+    <meta name="twitter:description" content="წიგნების და ჟურნალების კატალოგი, მომხმარებლების მართვა და გატანა-დაბრუნების სისტემა." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ბიბლიოთეკის მართვის სისტემა",
+        "alternateName": "ბიბლიოთეკა",
+        "description": "წიგნების და ჟურნალების კატალოგიზაცია, მომხმარებლების რეგისტრაცია და გატანა-დაბრუნების მართვა.",
+        "applicationCategory": "LibraryManagementApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ka",
+        "url": "/"
+      }
+    </script>
+    <link rel="stylesheet" href="src/output.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <style>
+      :root {
+        --forest: #17352c;
+        --forest-soft: #2f5145;
+        --paper: #f4f0e6;
+        --ink: #26312d;
+        --terracotta: #b85c44;
+        --gold: #b89055;
+        --line: #ddd5c4;
+      }
+      body {
+        background:
+          radial-gradient(circle at 12% 8%, rgba(184, 144, 85, 0.09), transparent 22rem),
+          var(--paper) !important;
+        color: var(--ink) !important;
+      }
+      header {
+        background: var(--forest) !important;
+        border: 0 !important;
+        box-shadow: 0 10px 30px rgba(23, 53, 44, 0.12) !important;
+      }
+      header h1, header p { color: #fffaf0 !important; }
+      header p { opacity: 0.68; }
+      header > div > div:first-child > div:first-child {
+        background: #d7c69f !important;
+        color: var(--forest) !important;
+        border-radius: 50% 50% 42% 42% !important;
+        box-shadow: none !important;
+      }
+      #btn-open-add-item {
+        background: var(--terracotta) !important;
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 6px 18px rgba(184,92,68,0.18) !important;
+      }
+      #btn-open-add-user {
+        background: transparent !important;
+        border: 1px solid rgba(255,250,240,0.28);
+      }
+      #btn-reset-demo {
+        color: #fffaf0 !important;
+        border-color: rgba(255,250,240,0.28) !important;
+      }
+      main { max-width: 84rem !important; }
+      section[aria-label="სტატისტიკის პანელი"] > div {
+        background: rgba(255, 253, 247, 0.92) !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 8px !important;
+        box-shadow: 0 8px 22px rgba(65, 57, 42, 0.05) !important;
+        position: relative;
+        overflow: hidden;
+      }
+      section[aria-label="სტატისტიკის პანელი"] > div::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--gold);
+      }
+      section[aria-label="სტატისტიკის პანელი"] > div:nth-child(2)::after { background: #73917f; }
+      section[aria-label="სტატისტიკის პანელი"] > div:nth-child(3)::after { background: var(--terracotta); }
+      section[aria-label="სტატისტიკის პანელი"] > div:nth-child(4)::after { background: #71809a; }
+      section[aria-label="სტატისტიკის პანელი"] > div > div:first-child {
+        background: transparent !important;
+        border-right: 1px solid var(--line);
+        border-radius: 0 !important;
+        width: 3rem !important;
+      }
+      [data-tab] {
+        border: 1px solid transparent;
+        border-radius: 6px !important;
+      }
+      .tab-btn.active {
+        background: var(--forest) !important;
+        color: #fffaf0 !important;
+        box-shadow: none !important;
+      }
+      main > div:nth-of-type(2) { border-color: var(--line) !important; }
+      #view-catalog > div:first-child,
+      #view-users > div,
+      #view-oop-info {
+        background: rgba(255, 253, 247, 0.94) !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 10px !important;
+        box-shadow: 0 10px 28px rgba(65, 57, 42, 0.055) !important;
+      }
+      #search-input,
+      #type-filter,
+      #user-name,
+      #user-lastname,
+      #user-email,
+      #user-role,
+      #item-type,
+      #item-title,
+      #item-author,
+      #item-year,
+      #book-pages,
+      #mag-issue,
+      #mag-month,
+      #borrow-item-select,
+      #borrow-user-select,
+      #borrow-days {
+        background: #fbf9f2 !important;
+        border-color: var(--line) !important;
+        border-radius: 6px !important;
+      }
+      #catalog-grid article {
+        background: rgba(255, 253, 247, 0.98) !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 9px !important;
+        box-shadow: 0 10px 24px rgba(65, 57, 42, 0.055) !important;
+        overflow: hidden;
+      }
+      #catalog-grid article > div:last-child { border-color: var(--line) !important; }
+      footer {
+        background: var(--forest) !important;
+        border: 0 !important;
+        color: rgba(255,250,240,0.7) !important;
+      }
+      [id^="modal-"] > div {
+        border-radius: 12px !important;
+        border-color: var(--line) !important;
+      }
+      .status-filter-btn.active,
+      .status-filter-btn.bg-indigo-600 {
+        background: var(--forest) !important;
+        color: #fffaf0 !important;
+      }
+      #catalog-grid article button.bg-indigo-50,
+      #catalog-grid article button.flex-1 {
+        background: var(--forest) !important;
+        color: #fffaf0 !important;
+      }
+      #catalog-grid article button.bg-emerald-600,
+      #modal-member-profile button.bg-emerald-600 {
+        background: var(--terracotta) !important;
+      }
+      #toast-container > div {
+        border-radius: 8px !important;
+        border-width: 1px;
+      }
+      body {
+        font-family: "Noto Sans Georgian", "Segoe UI", sans-serif !important;
+        letter-spacing: 0.005em;
+      }
+      header {
+        border-bottom: 1px solid rgba(215, 198, 159, 0.24) !important;
+        box-shadow: 0 8px 26px rgba(23, 53, 44, 0.16) !important;
+      }
+      header > div {
+        height: 5rem !important;
+      }
+      header > div > div:first-child {
+        gap: 0.9rem !important;
+      }
+      header h1 {
+        font-family: "Noto Serif Georgian", Georgia, serif !important;
+        font-size: 1.28rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.015em;
+      }
+      header p {
+        margin-top: 0.16rem;
+        font-size: 0.67rem !important;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 1 !important;
+        color: #e3e7df !important;
+      }
+      header > div > div:first-child > div:first-child {
+        width: 2.8rem !important;
+        height: 2.8rem !important;
+        transition: transform 260ms cubic-bezier(.2,.8,.2,1), background-color 260ms ease !important;
+      }
+      header > div > div:first-child:hover > div:first-child {
+        transform: rotate(-7deg) translateY(-1px);
+        background: #e7d8b7 !important;
+      }
+      header button,
+      main button,
+      footer a {
+        transition:
+          color 180ms ease,
+          background-color 180ms ease,
+          border-color 180ms ease,
+          box-shadow 220ms ease,
+          transform 220ms cubic-bezier(.2,.8,.2,1) !important;
+      }
+      header button:hover,
+      main button:hover {
+        transform: translateY(-1px);
+      }
+      header button:active,
+      main button:active {
+        transform: translateY(0) scale(0.98);
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid rgba(184, 144, 85, 0.38) !important;
+        outline-offset: 2px;
+      }
+      main > section[aria-label="სტატისტიკის პანელი"] > div {
+        animation: settle-in 520ms both;
+      }
+      main > section[aria-label="სტატისტიკის პანელი"] > div:nth-child(2) { animation-delay: 45ms; }
+      main > section[aria-label="სტატისტიკის პანელი"] > div:nth-child(3) { animation-delay: 90ms; }
+      main > section[aria-label="სტატისტიკის პანელი"] > div:nth-child(4) { animation-delay: 135ms; }
+      #catalog-grid article {
+        transform: translateY(0);
+        transition: transform 260ms cubic-bezier(.2,.8,.2,1), box-shadow 260ms ease, border-color 220ms ease !important;
+        animation: settle-in 430ms both;
+      }
+      #catalog-grid article:hover {
+        transform: translateY(-4px) rotate(-0.15deg);
+        border-color: #c9b894 !important;
+        box-shadow: 0 18px 34px rgba(65, 57, 42, 0.12) !important;
+      }
+      #catalog-grid article:nth-child(2) { animation-delay: 35ms; }
+      #catalog-grid article:nth-child(3) { animation-delay: 70ms; }
+      #catalog-grid article:nth-child(4) { animation-delay: 105ms; }
+      #catalog-grid article:nth-child(n+5) { animation-delay: 130ms; }
+      #search-input,
+      #type-filter,
+      input,
+      select {
+        transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+      }
+      #search-input:focus,
+      input:focus,
+      select:focus {
+        box-shadow: 0 0 0 4px rgba(184, 144, 85, 0.12) !important;
+      }
+      .tab-btn {
+        transition: color 180ms ease, background-color 220ms ease, transform 180ms ease !important;
+      }
+      #users-list > button:hover {
+        transform: translateX(3px);
+      }
+      [id^="modal-"].flex {
+        animation: veil-in 180ms ease both;
+      }
+      [id^="modal-"].flex > div {
+        animation: modal-in 280ms cubic-bezier(.2,.8,.2,1) both;
+      }
+      #toast-container > div {
+        animation: toast-in 260ms cubic-bezier(.2,.8,.2,1) both;
+      }
+      @keyframes settle-in {
+        from { opacity: 0; transform: translateY(9px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes veil-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes modal-in {
+        from { opacity: 0; transform: translateY(10px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes toast-in {
+        from { opacity: 0; transform: translateX(12px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      .text-slate-400 { color: #5d665f !important; }
+      .text-slate-500 { color: #56615a !important; }
+      .text-slate-600 { color: #46534b !important; }
+      .text-slate-700 { color: #334139 !important; }
+      .text-amber-600 { color: #87480b !important; }
+      .text-amber-700 { color: #713b08 !important; }
+      .text-rose-600 { color: #b2163e !important; }
+      .text-rose-700 { color: #96113a !important; }
+      .text-emerald-600 { color: #08734f !important; }
+      .text-emerald-700 { color: #075d42 !important; }
+      .text-sky-600 { color: #075d8c !important; }
+      .text-indigo-600 { color: #3730a3 !important; }
+      .text-indigo-700 { color: #373083 !important; }
+      .text-purple-700 { color: #70269a !important; }
+      input::placeholder { color: #5d665f !important; opacity: 1 !important; }
+      footer, footer p { color: #e3e7df !important; }
+      header p.text-slate-500 { color: #e3e7df !important; }
+      .bg-emerald-600 { background-color: #075d42 !important; }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col"
+  >
+    <div
+      id="toast-container"
+      class="fixed top-4 right-4 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+    ></div>
+
+    <!--Header-->
+    <header
+      class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 h-16 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200"
+          >
+            <i class="fa-solid fa-book-open-reader text-lg"></i>
+          </div>
+          <div>
+            <h1
+              class="text-lg sm:text-xl font-bold text-slate-800 leading-tight"
+            >
+              ბიბლიოთეკა
+            </h1>
+            <p class="text-xs text-slate-500 hidden sm:block">
+              წიგნების სახლი · კატალოგი და გატანები
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="btn-open-add-item"
+            class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-3.5 py-2 rounded-xl transition shadow-sm cursor-pointer"
+          >
+            <i class="fa-solid fa-plus"></i>
+            <span class="hidden sm:inline">ერთეულის დამატება</span>
+            <span class="sm:hidden">დამატება</span>
+          </button>
+          <button
+            id="btn-open-add-user"
+            class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium px-3.5 py-2 rounded-xl transition shadow-sm cursor-pointer"
+          >
+            <i class="fa-solid fa-user-plus"></i>
+            <span class="hidden sm:inline">მომხმარებელი</span>
+          </button>
+          <button
+            id="btn-reset-demo"
+            aria-label="საწყისი მონაცემების აღდგენა"
+            title="საწყისი მონაცემების აღდგენა"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-indigo-600 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-rotate-right text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!--main-->
+    <main
+      class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"
+    >
+      <!-- Dynamic Statistics Panel -->
+      <section
+        aria-label="სტატისტიკის პანელი"
+        class="grid grid-cols-2 lg:grid-cols-4 gap-4"
+      >
+        <div
+          class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4"
+        >
+          <div
+            class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-layer-group text-xl"></i>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-medium text-slate-500">
+              სულ ერთეულები
+            </p>
+            <p id="stat-total" class="text-2xl font-bold text-slate-900 mt-0.5">
+              0
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4"
+        >
+          <div
+            class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-circle-check text-xl"></i>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-medium text-slate-500">
+              ხელმისაწვდომი
+            </p>
+            <p
+              id="stat-available"
+              class="text-2xl font-bold text-emerald-600 mt-0.5"
+            >
+              0
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4"
+        >
+          <div
+            class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-hand-holding-hand text-xl"></i>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-medium text-slate-500">
+              გატანილი
+            </p>
+            <p
+              id="stat-borrowed"
+              class="text-2xl font-bold text-amber-600 mt-0.5"
+            >
+              0
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center gap-4"
+        >
+          <div
+            class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0"
+          >
+            <i class="fa-solid fa-users text-xl"></i>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-medium text-slate-500">
+              მომხმარებლები
+            </p>
+            <p id="stat-users" class="text-2xl font-bold text-slate-900 mt-0.5">
+              0
+            </p>
+          </div>
+        </div>
+      </section>
+      <!--navigacia-->
+      <div
+        class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-3"
+      >
+        <div class="flex gap-2 bg-slate-200/60 p-1 rounded-xl">
+          <button
+            data-tab="catalog"
+            class="tab-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-white text-indigo-600 shadow-sm transition cursor-pointer"
+          >
+            <i class="fa-solid fa-books mr-1.5"></i>კატალოგი
+          </button>
+          <button
+            data-tab="users"
+            class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-address-card mr-1.5"></i>მომხმარებლები და
+            გატანები
+          </button>
+          <button
+            data-tab="oop-info"
+            class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-code mr-1.5"></i>OOP არქიტექტურა
+          </button>
+        </div>
+      </div>
+      <section id="view-catalog" class="space-y-5">
+        <div
+          class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center"
+        >
+          <div class="relative flex-1 max-w-md">
+            <i
+              aria-hidden="true"
+              class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+            ></i>
+            <label for="search-input" class="sr-only">კატალოგში ძებნა სათაურით ან ავტორით</label>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="ძებნა სათაურით ან ავტორით..."
+              class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+            />
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div
+              class="flex items-center bg-slate-100 p-1 rounded-xl text-xs sm:text-sm"
+            >
+              <button
+                data-status-filter="all"
+                aria-pressed="true"
+                class="status-filter-btn px-3 py-1.5 rounded-lg font-medium bg-white text-slate-900 shadow-sm transition cursor-pointer"
+              >
+                ყველა
+              </button>
+              <button
+                data-status-filter="available"
+                aria-pressed="false"
+                class="status-filter-btn px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer"
+              >
+                ხელმისაწვდომი
+              </button>
+              <button
+                data-status-filter="borrowed"
+                aria-pressed="false"
+                class="status-filter-btn px-3 py-1.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer"
+              >
+                გატანილი
+              </button>
+            </div>
+            <label for="type-filter" class="sr-only">კატალოგის ტიპის ფილტრი</label>
+            <select
+              id="type-filter"
+              class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+            >
+              <option value="all">ყველა ტიპი</option>
+              <option value="book">მხოლოდ წიგნები</option>
+              <option value="magazine">მხოლოდ ჟურნალები</option>
+            </select>
+          </div>
+        </div>
+        <div
+          id="catalog-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+        ></div>
+
+        <div
+          id="empty-state"
+          class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center"
+        >
+          <div
+            class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4"
+          >
+            <i class="fa-solid fa-book-open text-2xl"></i>
+          </div>
+          <h2 class="text-lg font-semibold text-slate-900">
+            ერთეულები ვერ მოიძებნა
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            სცადეთ ძიების პარამეტრების შეცვლა ან დაამატეთ ახალი წიგნი/ჟურნალი.
+          </p>
+        </div>
+      </section>
+      <section id="view-users" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-bold text-slate-900"><i class="fa-solid fa-hand-holding text-amber-600 mr-2"></i>აქტიური გატანები</h2>
+            <span id="active-loans-badge" class="text-xs font-semibold bg-amber-100 text-amber-700 px-2.5 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="active-loans-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div
+            class="lg:col-span-1 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col"
+          >
+            <div
+              class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50"
+            >
+              <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-users text-indigo-600"></i>
+                რეგისტრირებული მომხმარებლები
+              </h2>
+              <span
+                id="users-badge-count"
+                class="text-xs font-semibold bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full"
+                >0</span
+              >
+            </div>
+            <div
+              id="users-list"
+              class="divide-y divide-slate-100 max-h-[520px] overflow-y-auto"
+            ></div>
+          </div>
+          <div
+            class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col"
+          >
+            <div
+              class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50"
+            >
+              <h2 class="font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-amber-600"></i>
+                გატანა-დაბრუნების ჟურნალი
+              </h2>
+              <span class="text-xs text-slate-500"
+                >პოლიმორფული ჯარიმის კალკულატორით</span
+              >
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr
+                    class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200"
+                  >
+                    <th class="py-3 px-4 font-semibold">ერთეული</th>
+                    <th class="py-3 px-4 font-semibold">მომხმარებელი</th>
+                    <th class="py-3 px-4 font-semibold">გატანის თარიღი</th>
+                    <th class="py-3 px-4 font-semibold">სტატუსი</th>
+                    <th class="py-3 px-4 font-semibold text-right">
+                      მოქმედება
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="loans-table-body"
+                  class="divide-y divide-slate-100 text-sm"
+                ></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        id="view-oop-info"
+        class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6"
+      >
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-xl font-bold text-slate-900">
+            გამოყენებული OOP არქიტექტურა და პრინციპები
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            სისტემა დაპროექტებულია ობიექტზე ორიენტირებული პრინციპებით და მონაცემებს
+            ლოკალურ JSON სერვერზე ინახავს.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-indigo-700 mb-1">
+              1. აბსტრაქცია (Abstraction)
+            </h3>
+            <p class="text-slate-600">
+              <code class="bg-white px-1.5 py-0.5 rounded border text-xs"
+                >LibraryItem</code
+              >
+              წარმოადგენს აბსტრაქტულ საბაზისო კლასს, რომლის პირდაპირი
+              ინსტანცირება აკრძალულია და განსაზღვრავს აბსტრაქტულ მეთოდებს:
+              <code class="text-xs">getDetails()</code> და
+              <code class="text-xs">calculateLateFee(days)</code>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-emerald-700 mb-1">
+              2. მემკვიდრეობითობა (Inheritance)
+            </h3>
+            <p class="text-slate-600">
+              <code class="bg-white px-1.5 py-0.5 rounded border text-xs"
+                >Book</code
+              >
+              (ავტორი, გვერდები) და
+              <code class="bg-white px-1.5 py-0.5 rounded border text-xs"
+                >Magazine</code
+              >
+              (გამოცემის №, თვე) მემკვიდრეობით იღებენ საერთო ველებსა და სტატუსის
+              მართვას <code class="text-xs">LibraryItem</code>-ისგან.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-amber-700 mb-1">
+              3. ინკაფსულაცია (Encapsulation)
+            </h3>
+            <p class="text-slate-600">
+              ველები დაცულია პრივატული მოდიფიკატორებით (<code class="text-xs"
+                >#id</code
+              >, <code class="text-xs">#title</code>,
+              <code class="text-xs">#isAvailable</code>,
+              <code class="text-xs">#items</code>) და იმართება ვალიდირებული
+              <code class="text-xs">getter</code> /
+              <code class="text-xs">setter</code> მეთოდებით.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+            <h3 class="font-bold text-sky-700 mb-1">
+              4. პოლიმორფიზმი (Polymorphism)
+            </h3>
+            <p class="text-slate-600">
+              დაგვიანების ჯარიმა განსხვავებულად ითვლება: წიგნისთვის
+              <strong>1.50 ₾ / დღე</strong>, ხოლო ჟურნალისთვის
+              <strong>0.75 ₾ / დღე</strong>. ასევე
+              <code class="text-xs">getDetails()</code> აბრუნებს სპეციფიკურ
+              მეტამონაცემებს.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <p>ბიბლიოთეკის მართვის ვებ-აპლიკაცია • OOP არქიტექტურა &amp; JSON სერვერზე შენახვა</p>
+            <p>წიგნის ჯარიმა: 1.50 ₾/დღე | ჟურნალის ჯარიმა: 0.75 ₾/დღე</p>
+        </div>
+    </footer>
+    <div id="modal-member-profile" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <div>
+                    <p class="text-xs text-indigo-600 font-semibold">წევრის პროფილი</p>
+                    <h2 id="profile-name" class="font-bold text-slate-900 text-lg"></h2>
+                </div>
+                <button type="button" class="close-modal text-slate-400 hover:text-slate-700 p-1 cursor-pointer" aria-label="პროფილის დახურვა">
+                    <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <p class="text-xs text-slate-500">ელ-ფოსტა</p>
+                        <p id="profile-email" class="text-sm font-semibold text-slate-800 mt-1 break-all"></p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <p class="text-xs text-slate-500">როლი</p>
+                        <p id="profile-role" class="text-sm font-semibold text-slate-800 mt-1"></p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+                        <p class="text-xs text-amber-700">გატანილი ერთეული</p>
+                        <p id="profile-active-count" class="text-xl font-bold text-amber-700 mt-1">0</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-100">
+                        <p class="text-xs text-rose-700">დაგვიანებული ჯარიმა</p>
+                        <p id="profile-fee" class="text-xl font-bold text-rose-700 mt-1">0.00 ₾</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-900 mb-2">გატანილი წიგნები / ჟურნალები</h3>
+                    <div id="profile-loans" class="space-y-2 max-h-72 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="modal-add-item" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h2 class="font-bold text-slate-900 text-lg">ახალი ერთეულის დამატება</h2>
+                <button type="button" class="close-modal text-slate-400 hover:text-slate-700 p-1 cursor-pointer" aria-label="ერთეულის დამატების ფანჯრის დახურვა">
+                    <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="add-item-form" class="p-6 space-y-4">
+                <div>
+                    <label for="item-type" class="block text-xs font-semibold text-slate-700 uppercase mb-1.5">ერთეულის ტიპი</label>
+                    <select id="item-type" class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="book">წიგნი (Book)</option>
+                        <option value="magazine">ჟურნალი (Magazine)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="item-year" class="block text-xs font-semibold text-slate-700 mb-1">გამოცემის წელი *</label>
+                    <input type="number" id="item-year" placeholder="მაგ: 2024" min="1450" max="2030" required
+                        class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="item-title" class="block text-xs font-semibold text-slate-700 mb-1">სათაური *</label>
+                    <input type="text" id="item-title" placeholder="შეიყვანეთ სათაური..." required
+                        class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label for="item-author" class="block text-xs font-semibold text-slate-700 mb-1">ავტორი / გამომცემელი *</label>
+                    <input type="text" id="item-author" placeholder="მაგ: შოთა რუსთაველი"
+                        class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" required>
+                </div>
+
+                <div id="book-fields" class="space-y-3 pt-1 border-t border-slate-100">
+                    <div>
+                        <label for="book-pages" class="block text-xs font-semibold text-slate-700 mb-1">გვერდების რაოდენობა *</label>
+                        <input type="number" id="book-pages" placeholder="მაგ: 320" min="1"
+                            class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div id="magazine-fields" class="hidden space-y-3 pt-1 border-t border-slate-100">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="mag-issue" class="block text-xs font-semibold text-slate-700 mb-1">გამოცემის ნომერი (№) *</label>
+                            <input type="number" id="mag-issue" placeholder="მაგ: 42" min="1"
+                                class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="mag-month" class="block text-xs font-semibold text-slate-700 mb-1">გამოცემის თვე *</label>
+                            <select id="mag-month" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="იანვარი">იანვარი</option>
+                                <option value="თებერვალი">თებერვალი</option>
+                                <option value="მარტი">მარტი</option>
+                                <option value="აპრილი">აპრილი</option>
+                                <option value="მაისი">მაისი</option>
+                                <option value="ივნისი">ივნისი</option>
+                                <option value="ივლისი">ივლისი</option>
+                                <option value="აგვისტო">აგვისტო</option>
+                                <option value="სექტემბერი">სექტემბერი</option>
+                                <option value="ოქტომბერი">ოქტომბერი</option>
+                                <option value="ნოემბერი">ნოემბერი</option>
+                                <option value="დეკემბერი">დეკემბერი</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-2">
+                    <button type="button" class="close-modal px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 cursor-pointer">გაუქმება</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm cursor-pointer">შენახვა</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-add-user" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h2 class="font-bold text-slate-900 text-lg">მომხმარებლის რეგისტრაცია</h2>
+                <button type="button" class="close-modal text-slate-400 hover:text-slate-700 p-1 cursor-pointer" aria-label="რეგისტრაციის ფანჯრის დახურვა">
+                    <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="register-user-form" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="user-name" class="block text-xs font-semibold text-slate-700 mb-1">სახელი *</label>
+                        <input type="text" id="user-name" placeholder="მაგ: გიორგი" required
+                            class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="user-lastname" class="block text-xs font-semibold text-slate-700 mb-1">გვარი *</label>
+                        <input type="text" id="user-lastname" placeholder="მაგ: ბერიძე" required
+                            class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label for="user-email" class="block text-xs font-semibold text-slate-700 mb-1">ელ-ფოსტა *</label>
+                    <input type="email" id="user-email" placeholder="giorgi@example.ge" required
+                        class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label for="user-role" class="block text-xs font-semibold text-slate-700 mb-1">როლი სისტემაში</label>
+                    <select id="user-role" class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="member">წევრი (Member)</option>
+                        <option value="librarian">ბიბლიოთეკარი (Librarian)</option>
+                    </select>
+                </div>
+                <div class="pt-3 flex items-center justify-end gap-2">
+                    <button type="button" class="close-modal px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 cursor-pointer">გაუქმება</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold shadow-sm cursor-pointer">რეგისტრაცია</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-borrow" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h2 class="font-bold text-slate-900 text-lg">ერთეულის გატანა</h2>
+                <button type="button" class="close-modal text-slate-400 hover:text-slate-700 p-1 cursor-pointer" aria-label="გატანის ფანჯრის დახურვა">
+                    <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="borrow-form" class="p-6 space-y-4">
+                <div>
+                    <label for="borrow-item-select" class="block text-xs font-semibold text-slate-700 mb-1">აირჩიეთ ერთეული *</label>
+                    <select id="borrow-item-select" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></select>
+                </div>
+                <div>
+                    <label for="borrow-user-select" class="block text-xs font-semibold text-slate-700 mb-1">აირჩიეთ მომხმარებელი *</label>
+                    <select id="borrow-user-select" required class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </select>
+                </div>
+                <div>
+                    <label for="borrow-days" class="block text-xs font-semibold text-slate-700 mb-1">გატანის ვადა (დღეებში)</label>
+                    <input type="number" id="borrow-days" value="14" min="1" max="60" required
+                        class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+                <div class="pt-3 flex items-center justify-end gap-2">
+                    <button type="button" class="close-modal px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 cursor-pointer">გაუქმება</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm cursor-pointer">გატანის დადასტურება</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-return" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+                <h2 class="font-bold text-slate-900 text-lg">ერთეულის დაბრუნება</h2>
+                <button type="button" class="close-modal text-slate-400 hover:text-slate-700 p-1 cursor-pointer" aria-label="დაბრუნების ფანჯრის დახურვა">
+                    <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="form-return" class="p-6 space-y-4">
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-100">
+                    <p class="text-xs text-amber-700 font-semibold uppercase">დასაბრუნებელი ერთეული</p>
+                    <p id="return-item-title" class="font-bold text-slate-900 mt-0.5"></p>
+                    <p id="return-borrower-info" class="text-xs text-slate-600 mt-1"></p>
+                </div>
+
+                <div>
+                    <label for="return-overdue-days" class="block text-xs font-semibold text-slate-700 mb-1">დაგვიანებული დღეები (ჯარიმის შესამოწმებლად)</label>
+                    <input type="number" id="return-overdue-days" value="0" min="0" max="365"
+                        class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    <p class="text-xs text-slate-500 mt-1">0 ნიშნავს დროულ დაბრუნებას. პოლიმორფული მეთოდი <code class="text-indigo-600">calculateLateFee()</code> გამოითვლის ჯარიმას ტიპის მიხედვით.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-100 flex items-center justify-between">
+                    <span class="text-sm font-medium text-slate-700">დარიცხული ჯარიმა:</span>
+                    <span id="return-fee-preview" class="text-lg font-bold text-slate-900">0.00 ₾</span>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" class="close-modal px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-sm font-medium hover:bg-slate-50 cursor-pointer">გაუქმება</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm cursor-pointer">დაბრუნება</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="dist/index.js"></script>
+  </body>
+</html>
